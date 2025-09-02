@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+    <div class="nav-left">
+        <a mat-button routerLink="/home">Home</a>
+        <a mat-button routerLink="/resources">Resources</a>
+        <a mat-button routerLink="/people">People</a>
+    </div>
+    <span class="spacer"></span>
+
+    <div class="auth-options">
+        <button *ngIf="!isAuthenticated" mat-flat-button (click)="login()">Login</button>
+        <button *ngIf="isAuthenticated" mat-flat-button (click)="logout()">Logout</button>
+    </div>
+</mat-toolbar>

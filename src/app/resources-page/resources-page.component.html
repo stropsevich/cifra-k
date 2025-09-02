@@ -1,0 +1,24 @@
+<div>
+    @if (resourcesResponse$ | async; as resources) {
+    <div class="flex flex-wrap justify-center">
+        <div *ngFor="let res of resources.data">
+            <app-resorce-card [resourceProp]="res" />
+        </div>
+    </div>
+    } @else {
+    <div class="flex flex-wrap justify-center">
+        @for (item of [].constructor(6); track $index) {
+        <app-resorce-card />
+        }
+    </div>
+    }
+
+    <div class="res-buttons absolute flex flex-row gap1">
+        <button mat-fab (click)="prevRes()">
+            <mat-icon fontIcon="arrow_back" />
+        </button>
+        <button mat-fab (click)="nextRes()">
+            <mat-icon fontIcon="arrow_forward" />
+        </button>
+    </div>
+</div>
