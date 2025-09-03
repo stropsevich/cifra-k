@@ -7,21 +7,19 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { FetcherService } from '../fetcher/fetcher.service';
 import { Observable } from 'rxjs';
-import { ResourcesResponse, UsersResponse } from '../models';
-import { ResorceCardComponent } from "../resorce-card/resorce-card.component";
+import { UsersResponse } from '../models';
+import { LoaderService } from '../loader/loader.service';
 
 @Component({
   selector: 'app-people-page',
   imports: [
     NgFor,
-    NgIf,
     MatIconModule,
     MatButtonModule,
     AsyncPipe,
     UserCardComponent,
     MatPaginatorModule,
     MatProgressBarModule,
-    ResorceCardComponent,
   ],
   templateUrl: './people-page.component.html',
   styleUrl: './people-page.component.less'
@@ -31,14 +29,14 @@ export class PeoplePageComponent {
   usersResponse$!: Observable<UsersResponse>;
   loading = false;
 
-  constructor(private fetcherService: FetcherService) { }
+  constructor(private fetcherService: FetcherService, private loaderService: LoaderService) { }
 
   private fetchUsersPage(page: number) {
-    this.loading = true;
+    this.loaderService.startLoading();
     this.usersResponse$ = this.fetcherService.getUsers(page);
     this.usersResponse$.subscribe(resp => {
       this.usersResponse = resp;
-      this.loading = false;
+      this.loaderService.finishLoading();
     });
   }
 
